@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Will you be mine? 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(270deg, #ff9a9e, #fad0c4, #fbc2eb, #a1c4fd, #c2e9fb);
+      background-size: 1000% 1000%;
+      animation: gradient 15s ease infinite;
+      color: white;
+      text-align: center;
+    }
+
+    @keyframes gradient {
+      0% {background-position:0% 50%;}
+      50% {background-position:100% 50%;}
+      100% {background-position:0% 50%;}
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -10px;
+      font-size: 20px;
+      animation: floatUp 8s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      0% {transform: translateY(0) scale(1);}
+      100% {transform: translateY(-110vh) scale(1.5);}
+    }
+
+    .container {
+      max-width: 600px;
+      padding: 20px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 1s ease;
+    }
+
+    .show {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.2em;
+      margin-bottom: 20px;
+    }
+
+    button {
+      margin: 10px;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 30px;
+      background: #ff85a2;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .footer {
+      position: fixed;
+      bottom: 10px;
+      width: 100%;
+      text-align: center;
+      font-size: 14px;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1000;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: #fff;
+      opacity: 0.8;
+      animation: confettiFall 3s linear infinite;
+    }
+
+    @keyframes confettiFall {
+      0% {transform: translateY(0) rotate(0deg);}
+      100% {transform: translateY(100vh) rotate(360deg);}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="content">
+    <h1>Hey there… 🌸</h1>
+    <p>I have something very special to ask you 💖</p>
+    <button onclick="startProposal()">Click here</button>
+  </div>
+
+  <div class="footer">
+    Instagram & Discord: <b>@arsyushh</b>
+  </div>
+
+  <div class="confetti" id="confetti"></div>
+
+  <script>
+    const content = document.getElementById("content");
+    const confettiContainer = document.getElementById("confetti");
+    let noCount = 0;
+
+    window.onload = () => setTimeout(()=>content.classList.add("show"),100);
+
+    // Generate floating hearts
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.textContent = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (5 + Math.random()*5) + "s";
+      document.body.appendChild(heart);
+      setTimeout(()=>heart.remove(),8000);
+    }
+    setInterval(createHeart, 600);
+
+    // Confetti
+    function createConfetti() {
+      for(let i=0;i<50;i++){
+        const c = document.createElement("div");
+        c.classList.add("confetti-piece");
+        c.style.left = Math.random()*100 + "vw";
+        c.style.backgroundColor = `hsl(${Math.random()*360},70%,80%)`;
+        confettiContainer.appendChild(c);
+        setTimeout(()=>c.remove(),3000);
+      }
+    }
+
+    // Update content with smooth transition
+    function updateContent(html){
+      content.classList.remove("show");
+      setTimeout(()=>{
+        content.innerHTML = html;
+        content.classList.add("show");
+      },500);
+    }
+
+    function startProposal(){
+      updateContent(`
+        <h1>Will you be mine? 😘</h1>
+        <p>Click below to say 💖</p>
+        <button onclick="sayYes()">Yes</button>
+        <button onclick="sayNo()">No</button>
+      `);
+    }
+
+    function sayYes(){
+      updateContent(`<h1>Awwww, you made me the happiest 🥰💖</h1>`);
+      createConfetti();
+      setTimeout(()=>window.close(),6000); // auto-close after 6s
+    }
+
+    function sayNo(){
+      noCount++;
+      let messages = [
+        "🥺 Oh… please reconsider…",
+        "😢 It makes me sad… say yes?",
+        "😭 I really like you…",
+        "😞 Don’t break my heart…",
+        "😔 Please say yes…",
+        "😖 I feel rejected…",
+        "😟 Just one yes…",
+        "😣 I’m really hurt…",
+        "😩 Come on… say yes",
+        "😫 Still no? 🥺",
+        "😡 You’re testing me!",
+        "😠 Why so cruel?",
+        "😤 This is hard…",
+        "😤 I’m getting desperate…",
+        "😤 Don’t make me beg…",
+        "🤨 You’re impossible…",
+        "😕 My heart…",
+        "😢 Really sad…",
+        "😭 Will you reconsider?",
+        "🥵 My patience is running…",
+        "😡 Enough… say yes!",
+        "🤬 Fine, but I’m sad",
+        "😤 My love is huge…",
+        "😢 Can’t handle no anymore",
+        "🥺 Please… say yes now",
+        "😣 My heart is breaking",
+        "😩 Really… just yes?",
+        "😖 Stop saying no…",
+        "😡 I’m mad… still no?",
+        "😤 Enough games!",
+        "🤯 Say yes or I cry",
+        "🥵 You’re mean…",
+        "💔 Heartbroken…",
+        "😭 Please… just yes",
+        "😠 I warned you…",
+        "👿 Still saying no?!",
+        "😡 I’m angry…",
+        "🤬 Last chance…",
+        "💢 Say yes now!",
+        "🔥 My heart is on fire…",
+        "💀 Enough! Yes or…",
+        "🌪️ Will you hurt me again?",
+        "💔 My soul…",
+        "😡 Enough teasing!",
+        "🤯 Say yes already!",
+        "😤 I give up… almost",
+        "🥺 Fine… but hurt me less",
+        "😢 Can’t handle no anymore",
+        "😠 LAST WARNING… SAY YES"
+      ];
+      let msg = messages[Math.min(noCount-1,messages.length-1)];
+      updateContent(`
+        <p>${msg}</p>
+        <button onclick="sayYes()">Yes</button>
+        <button onclick="sayNo()">No</button>
+      `);
+    }
+
+  </script>
+</body>
+</html>
